@@ -1,0 +1,12 @@
+version: 1
+interfaces: []
+template:
+  id: example-external-interface
+  owner: unknown
+  endpoints: []
+  protocols: []
+  expected_sources: []
+  expected_routes: []
+  healthchecks: []
+  known_constraints: []
+

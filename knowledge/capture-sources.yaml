@@ -1,0 +1,21 @@
+version: 1
+capture_root: /var/log/dumpcap
+timezone: Europe/Berlin
+filename_time_source: unknown
+rotation:
+  pattern: "*.pcap*"
+  notes: "TODO: Dateinamensschema, Rotation und Kompression dokumentieren."
+sources:
+  - id: server-default
+    host: server
+    path: /var/log/dumpcap/server
+    interfaces:
+      - unknown
+    capture_filter: unknown
+    snap_length: unknown
+    possible_duplicate_groups: []
+    known_gaps: []
+notes:
+  - "Katalogisierung verwendet bis zur Anpassung Dateisystem-Mtime als grobe Vorauswahl."
+  - "Host- und Interface-Zuordnung vor Produktivbetrieb vervollstaendigen."
+

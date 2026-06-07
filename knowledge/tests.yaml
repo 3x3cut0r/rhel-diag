@@ -1,0 +1,9 @@
+version: 1
+tests:
+  - id: example-read-only-test
+    command_or_task: "TODO"
+    purpose: "Vorlage"
+    side_effects: none
+    requires_approval: true
+    interpretation: "TODO"
+

@@ -1,0 +1,6 @@
+version: 1
+actions: []
+notes:
+  - "Vor Produktivnutzung von operate jede Aktion mit Preconditions, Risiko, Rollback und Verifikation definieren."
+  - "Kein allgemeines Root-Bash als Aktion eintragen."
+

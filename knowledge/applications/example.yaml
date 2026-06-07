@@ -1,0 +1,21 @@
+version: 1
+application: example
+description: "Vorlage; kopieren und durch reale Anwendung ersetzen."
+hosts:
+  - server
+config_paths:
+  - /opt/example/config
+help_paths:
+  - /opt/example/help
+log_sources: []
+processes: []
+systemd_units: []
+communications:
+  - peer: unknown
+    direction: outbound
+    protocol: tcp
+    ports: []
+    expected_pattern: unknown
+healthchecks: []
+known_signatures: []
+

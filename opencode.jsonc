@@ -1,0 +1,226 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "inspector",
+  "share": "disabled",
+  "autoupdate": false,
+  "snapshot": false,
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.key": "deny",
+      "*.pem": "deny",
+      "*.p12": "deny",
+      "*.pfx": "deny"
+    },
+    "external_directory": {
+      "*": "deny",
+      "/var/log/dumpcap/**": "allow",
+      "/opt/**": "allow"
+    },
+    "glob": "deny",
+    "grep": "deny",
+    "lsp": "deny",
+    "todowrite": "deny",
+    "skill": "allow",
+    "question": "allow",
+    "webfetch": "deny",
+    "websearch": "deny"
+  },
+  "agent": {
+    "build": {
+      "disable": true
+    },
+    "plan": {
+      "disable": true
+    },
+    "general": {
+      "disable": true
+    },
+    "explore": {
+      "disable": true
+    },
+    "scout": {
+      "disable": true
+    },
+    "inspector": {
+      "description": "Primary read-only coordinator for evidence-based system diagnosis",
+      "mode": "primary",
+      "prompt": "{file:./prompts/inspector.md}",
+      "temperature": 0.1,
+      "steps": 40,
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "inventory_lookup": "allow",
+        "task": {
+          "*": "deny",
+          "log-analyst": "allow",
+          "network-analyst": "allow",
+          "pcap-analyst": "allow",
+          "host-service-analyst": "allow",
+          "application-analyst": "allow",
+          "test-validator": "allow",
+          "diagnosis-reviewer": "allow"
+        }
+      }
+    },
+    "operate": {
+      "description": "Primary remediation coordinator; changes require explicit approval",
+      "mode": "primary",
+      "prompt": "{file:./prompts/operate.md}",
+      "temperature": 0.1,
+      "steps": 40,
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "edit": "ask",
+        "bash": "ask",
+        "inventory_lookup": "allow",
+        "task": {
+          "*": "deny",
+          "log-analyst": "allow",
+          "network-analyst": "allow",
+          "pcap-analyst": "allow",
+          "host-service-analyst": "allow",
+          "application-analyst": "allow",
+          "test-validator": "allow",
+          "diagnosis-reviewer": "allow"
+        }
+      }
+    },
+    "log-analyst": {
+      "description": "Correlates logs into a compact incident timeline",
+      "mode": "subagent",
+      "prompt": "{file:./prompts/log-analyst.md}",
+      "temperature": 0,
+      "steps": 24,
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "edit": "deny",
+        "bash": "ask",
+        "task": "deny",
+        "question": "deny"
+      }
+    },
+    "network-analyst": {
+      "description": "Diagnoses current network state, routing, DNS, firewall and reachability",
+      "mode": "subagent",
+      "prompt": "{file:./prompts/network-analyst.md}",
+      "temperature": 0,
+      "steps": 24,
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "edit": "deny",
+        "bash": "ask",
+        "inventory_lookup": "allow",
+        "task": "deny",
+        "question": "deny"
+      }
+    },
+    "pcap-analyst": {
+      "description": "Analyzes historical traffic from large captures without loading raw PCAPs into context",
+      "mode": "subagent",
+      "prompt": "{file:./prompts/pcap-analyst.md}",
+      "temperature": 0,
+      "steps": 32,
+      "permission": {
+        "read": {
+          "*": "deny",
+          "knowledge/**": "allow",
+          "tmp/**": "allow"
+        },
+        "edit": "deny",
+        "bash": "deny",
+        "task": "deny",
+        "question": "deny",
+        "inventory_lookup": "allow",
+        "pcap_catalog": "allow",
+        "pcap_inspect": "allow",
+        "pcap_conversations": "allow",
+        "pcap_anomalies": "allow",
+        "pcap_extract": "allow",
+        "pcap_filter": "allow",
+        "pcap_compare": "allow",
+        "pcap_frames": "allow"
+      }
+    },
+    "host-service-analyst": {
+      "description": "Diagnoses RHEL 9 host, systemd, resources, storage and SELinux state",
+      "mode": "subagent",
+      "prompt": "{file:./prompts/host-service-analyst.md}",
+      "temperature": 0,
+      "steps": 24,
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "edit": "deny",
+        "bash": "ask",
+        "task": "deny",
+        "question": "deny"
+      }
+    },
+    "application-analyst": {
+      "description": "Correlates application configuration, dependencies, help and expected behavior",
+      "mode": "subagent",
+      "prompt": "{file:./prompts/application-analyst.md}",
+      "temperature": 0.1,
+      "steps": 24,
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "edit": "deny",
+        "bash": "ask",
+        "inventory_lookup": "allow",
+        "task": "deny",
+        "question": "deny"
+      }
+    },
+    "test-validator": {
+      "description": "Uses the existing test framework only as supplementary verification",
+      "mode": "subagent",
+      "prompt": "{file:./prompts/test-validator.md}",
+      "temperature": 0,
+      "steps": 20,
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "edit": "deny",
+        "bash": "ask",
+        "task": "deny",
+        "question": "deny"
+      }
+    },
+    "diagnosis-reviewer": {
+      "description": "Challenges evidence, contradictions and alternative root causes",
+      "mode": "subagent",
+      "prompt": "{file:./prompts/diagnosis-reviewer.md}",
+      "temperature": 0,
+      "steps": 16,
+      "permission": {
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "task": "deny",
+        "question": "deny"
+      }
+    }
+  }
+}

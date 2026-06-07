@@ -1,0 +1,9 @@
+version: 1
+networks:
+  - id: unknown
+    cidrs: []
+    purpose: "TODO"
+    gateways: []
+external_interfaces: []
+expected_paths: []
+

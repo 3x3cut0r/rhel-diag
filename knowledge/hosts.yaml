@@ -1,0 +1,14 @@
+version: 1
+hosts:
+  - id: server
+    role: central-server
+    aliases: []
+    timezone: Europe/Berlin
+    ssh_allowed: false
+    interfaces:
+      - name: unknown
+        addresses: []
+        network: unknown
+    notes:
+      - "TODO: Reale Host-, Rollen- und Interface-Daten eintragen."
+

@@ -1,0 +1,13 @@
+version: 1
+sources:
+  - id: central-shared-logs
+    hosts:
+      - server
+    path: "TODO: zentralen Log-Share eintragen"
+    format: mixed
+    timezone: Europe/Berlin
+    rotation: unknown
+    applications: []
+    correlation_fields: []
+    known_gaps: []
+

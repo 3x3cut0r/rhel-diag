@@ -1,0 +1,10 @@
+version: 1
+id: example-known-issue
+status: draft
+symptoms: []
+preconditions: []
+confirmed_cause: "TODO"
+evidence_pattern: []
+safe_verification: []
+remediation_action_id: null
+

@@ -1,0 +1,12 @@
+version: 1
+services:
+  - id: example-service
+    application: example
+    hosts:
+      - server
+    systemd_units: []
+    processes: []
+    listeners: []
+    log_sources: []
+    dependencies: []
+
